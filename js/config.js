@@ -16,6 +16,13 @@ const CONFIG = {
     { label: 'Rok vydání',   value: '2026' }
   ],
 
+  // ---- Odkaz na repozitář (ikonka v tiráži) -------------------------------
+  repo: {
+    url: 'https://github.com/vmachota/VYGEO_semestralka',
+    icon: 'data/ikony/GitHub_Invertocat_White.svg',
+    label: 'Repozitář projektu na GitHubu'
+  },
+
   // ---- Mapa --------------------------------------------------------------
   map: {
     center: [49.5417, 16.9309],
@@ -32,21 +39,21 @@ const CONFIG = {
     {
       id: 'osm',
       title: 'OpenStreetMap',
-      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      url: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
       options: {
         maxNativeZoom: 19,
         maxZoom: 21,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">přispěvatelé OpenStreetMap</a>'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Tiles style by <a href="https://www.hotosm.org/" target="_blank">Humanitarian OpenStreetMap Team</a> hosted by <a href="https://openstreetmap.fr/" target="_blank">OpenStreetMap France</a>'
       }
     },
     {
-      id: 'esri',
-      title: 'Satelitní snímky (Esri)',
-      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      id: 'cuzk_orto',
+      title: 'Ortofoto ČÚZK',
+      url: 'https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}',
       options: {
-        maxNativeZoom: 19,
+        maxNativeZoom: 20,
         maxZoom: 21,
-        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, GIS User Community'
+        attribution: 'Ortofoto &copy; <a href="https://www.cuzk.gov.cz">ČÚZK</a>'
       }
     }
   ],

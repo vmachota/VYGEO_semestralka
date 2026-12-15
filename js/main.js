@@ -5,7 +5,7 @@
 (function () {
 
   // ---- Texty stránky a tiráž ----------------------------------------------
-  function fillTexts() {
+    function fillTexts() {
     document.title = CONFIG.title;
     document.getElementById('map-title').textContent = CONFIG.title;
     document.getElementById('map-subtitle').textContent = CONFIG.subtitle;
@@ -23,6 +23,21 @@
         span.append(label, document.createTextNode(item.value));
         colophon.append(span);
       });
+
+      // Logo GitHubu s odkazem na repozitář
+      const link = document.createElement('a');
+      link.className = 'colophon__repo';
+      link.href = CONFIG.repo.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.title = CONFIG.repo.label;
+
+      const icon = document.createElement('img');
+      icon.src = CONFIG.repo.icon;
+      icon.alt = CONFIG.repo.label;
+
+      link.append(icon);
+      colophon.append(link);
     });
   }
 
@@ -91,7 +106,10 @@
     try {
       const layers = await Layers.loadAll(map);
 
-      layers.forEach(({ layer }) => layer.addTo(map));
+      // maska zájmového území slouží jen k omezení mapy, nevykresluje se
+      layers
+        .filter(({ cfg }) => cfg.id !== CONFIG.map.maskLayerId)
+        .forEach(({ layer }) => layer.addTo(map));
 
       TOC.build(document.getElementById('toc'), {
         map,
